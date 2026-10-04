@@ -531,9 +531,12 @@ fn build_tray_icon(
     menu: &Menu,
     icon: Icon,
 ) -> Result<TrayIcon, String> {
-    let mut builder = TrayIconBuilder::new()
-        .with_icon(icon)
-        .with_icon_as_template(cfg!(target_os = "macos"))
+    let builder = TrayIconBuilder::new();
+    #[cfg(target_os = "macos")]
+    let builder = builder.with_icon_templated(icon);
+    #[cfg(not(target_os = "macos"))]
+    let builder = builder.with_icon(icon);
+    let mut builder = builder
         .with_tooltip(tooltip)
         .with_menu(Box::new(menu.clone()));
 

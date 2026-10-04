@@ -5,8 +5,8 @@ edition = "2024"
 
 [dependencies]
 clap = { version = "4", features = ["derive"] }
-tray-icon = "0.24.1"
-tao = "0.26"
+tray-icon = "0.26"
+tao = "0.35"
 png = "0.18"
 chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
 
