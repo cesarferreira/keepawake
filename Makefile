@@ -8,6 +8,7 @@ CONTENTS    := $(APP_DIR)/Contents
 MACOS_DIR   := $(CONTENTS)/MacOS
 RESOURCES   := $(CONTENTS)/Resources
 INSTALL_DIR := /Applications
+TARGET_DIR  := $(shell cargo metadata --format-version 1 --no-deps 2>/dev/null | python3 -c 'import sys,json;print(json.load(sys.stdin)["target_directory"])')
 
 .PHONY: build bundle install uninstall clean run
 
@@ -18,7 +19,7 @@ build:
 ## Build + package into KeepAwake.app
 bundle: build
 	@mkdir -p $(MACOS_DIR) $(RESOURCES)
-	@cp target/release/$(BINARY) $(MACOS_DIR)/$(BINARY)
+	@cp $(TARGET_DIR)/release/$(BINARY) $(MACOS_DIR)/$(BINARY)
 	@cp assets/AppIcon.icns $(RESOURCES)/AppIcon.icns
 	@sed -e 's/$${BUNDLE_ID}/$(BUNDLE_ID)/' \
 	     -e 's/$${APP_NAME}/$(APP_NAME)/' \
