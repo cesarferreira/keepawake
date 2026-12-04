@@ -33,6 +33,8 @@ Download the binary for your platform from the [latest release](https://github.c
 - Windows: x86_64
 - Linux: x86_64
 
+On macOS, run `make install-release` from a checkout to download the latest release for your Mac and install it as `/Applications/KeepAwake.app`. This command needs no Rust toolchain.
+
 On macOS and Linux, make the downloaded binary executable before running it. For example, with the Apple silicon build:
 
 ```sh
