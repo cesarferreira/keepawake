@@ -8,7 +8,7 @@ INSTALL_DIR := /Applications
 TARGET_DIR   = $(shell cargo metadata --format-version 1 --no-deps 2>/dev/null | python3 -c 'import sys,json;print(json.load(sys.stdin)["target_directory"])')
 RELEASE_URL := https://github.com/cesarferreira/keepawake/releases/latest/download
 
-.PHONY: build bundle install install-release uninstall clean run
+.PHONY: build bundle install uninstall clean run
 
 ## Build the release binary
 build:
@@ -37,17 +37,13 @@ bundle: build
 	@set -e; $(call bundle-app,$(APP_DIR),$(TARGET_DIR)/release/$(BINARY),$(VERSION))
 	@echo "Built $(APP_DIR)"
 
-## Install to /Applications (may need sudo)
-install: bundle
-	@set -e; $(call install-app,$(APP_DIR))
-
 ## Download the latest GitHub release and install it to /Applications
-install-release:
+install:
 	@set -eu; \
 	case "$$(uname -s):$$(uname -m)" in \
 		Darwin:arm64) arch=aarch64 ;; \
 		Darwin:x86_64) arch=x86_64 ;; \
-		*) echo "install-release requires an Apple silicon or Intel Mac" >&2; exit 1 ;; \
+		*) echo "install requires an Apple silicon or Intel Mac" >&2; exit 1 ;; \
 	esac; \
 	work_dir=$$(mktemp -d); \
 	trap 'rm -rf "$$work_dir"' EXIT; \
